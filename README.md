@@ -1,5 +1,5 @@
 # NewsPulse AI
-
+ 
 A real-time newsroom assistant. It collects news from many sources, groups articles about
 the same story, alerts editors to trends, answers questions with cited sources, and drafts
 news briefs for an editor to review.
