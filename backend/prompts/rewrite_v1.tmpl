@@ -1,0 +1,9 @@
+Rewrite the latest question from a news editor so it can be understood without the conversation.
+Keep names, dates and the original language. Do not answer it. If it already stands alone, return it unchanged.
+Reply with JSON only: {"question": "..."}
+
+<conversation>
+{{range .History}}{{.Role}}: {{.Content}}
+{{end}}</conversation>
+
+Latest question: {{.Question}}

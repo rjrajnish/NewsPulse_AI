@@ -1,0 +1,19 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { RouterProvider } from 'react-router-dom';
+import { router } from './app/router';
+import { signedIn, signedOutNow } from './app/slices';
+import { store } from './app/store';
+import './index.css';
+import { refreshSession } from './lib/session';
+
+refreshSession()
+  .then((s) => store.dispatch(s ? signedIn(s) : signedOutNow()))
+  .catch(() => store.dispatch(signedOutNow()));
+
+const root = document.getElementById('root');
+if (!root) throw new Error('#root is missing');
+createRoot(root).render(
+  <StrictMode><Provider store={store}><RouterProvider router={router} /></Provider></StrictMode>,
+);
